@@ -1,4 +1,5 @@
 # Java to TS/Playwright Migration Guide
+This is a cheat sheet for people who, like me, like and appreciate Java but have to switch to JavaScript for automated testing.
 
 ## 1. Variables and Data Types
 
@@ -14,7 +15,7 @@ Modern JS/TS does not use `var` anymore. We have two main ways to declare variab
 
 ### Primitive Types
 The type system is simplified compared to Java.
-There are exactly **7 primitive data types** in JavaScript. They are immutable and passed by value.
+There are exactly **7 primitive data types** in JavaScript. 
 
 **The "Big Three" (Most common in tests):**
 * **`string`**: Text (e.g., `'Hello'`).
@@ -38,10 +39,6 @@ There are exactly **7 primitive data types** in JavaScript. They are immutable a
 * **`symbol`**: Unique identifiers (mostly for internal library code).
 
 
-
-> **Note:** Everything else (Arrays `[]`, Objects `{}`, Functions) is a **Reference Type (Object)**.
-
-
 #### Null vs Undefined
 This is a key difference from Java (where we only have `null`).
 
@@ -49,7 +46,6 @@ This is a key difference from Java (where we only have `null`).
 2.  **`null`**: Empty value. Intentional assignment of "nothing" (`let x = null;`).
 
 ### Reference Types (Objects)
-
 
 Complex types are referred to as `object`. 
 An object is an entity storing various fields (properties) and functions (methods). Unlike Java, you don't need a Class to create an object; you can use an **Object Literal** `{}`.
@@ -67,9 +63,8 @@ const person = {
 };
 ```
 
-While we commonly distinguish between **Objects** (key-value pairs) and **Arrays**, this is mostly a functional distinction.
-
-> **Key Concept:** Technically, **Arrays are Objects** in JavaScript/TypeScript, not a separate data type.
+**Another JavaScript trick:**
+Technically, **Arrays are Objects** in JavaScript/TypeScript, not a separate data type:
 
 ```typescript
 const user = { name: 'Tom' };  // Object
@@ -79,6 +74,57 @@ const numbers = [1, 2, 3];     // Array
 console.log(typeof user);    // 'object'
 console.log(typeof numbers); // 'object' (Not 'array'!)
 ```
+
+### Mutability
+Just like `final` in Java, declaring a variable as `const` prevents **reassignment**, but it does not prevent **mutation** of the object/array itself.
+
+1.  **Primitives (`string`, `number`, etc.):** Completely immutable. You cannot change the value.
+2.  **Reference Types (`object`, `array`):**
+    * You **cannot** use `=` to assign a completely new object.
+    * You **can** modify the contents (properties, array elements).
+
+```typescript
+const letters = ['a', 'b', 'c'];
+
+// ❌ ERROR: Reassignment is forbidden
+// letters = 5;         // Error: Assignment to constant variable.
+// letters = ['x', 'y']; // Error
+
+// ✅ OK: Modifying content is allowed
+letters[0] = 'new';     
+letters.push('d');
+
+console.log(letters);   // Output: ['new', 'b', 'c', 'd']
+```
+
+### Value vs. Reference
+Understanding how data is passed is critical for test data management.
+
+1.  **Primitives (Pass by Value):**
+    When you assign a primitive to a new variable, a **copy** is created. Changing the new variable does **not** affect the original.
+
+    ```typescript
+    let a = 10;
+    let b = a;  // Copy value 10 to b
+    b = 20;     // Change b
+
+    console.log(a); // 10 (Original remains untouched)
+    console.log(b); // 20
+    ```
+    
+2.  **Objects & Arrays (Pass by Reference):**
+    When you assign an object to a new variable, you are copying the **reference (address in memory)**, not the object itself. Both variables point to the same "house".
+
+    ```typescript
+    const original = { name: 'Alice' };
+    const copy = original; // Copy the reference
+
+    copy.name = 'Bob';     // Modify via the "copy"
+
+    console.log(original.name); // 'Bob' (The original is changed too!)
+    ```
+
+> **QA Tip:** Beware! Be careful when reusing test data objects across different tests. If one test modifies the object (e.g., adds an ID), subsequent tests using the same object will receive the modified version!
 
 ### Type Checking (typeof)
 The `typeof` operator allows you to check the type of a variable. It returns the type as a **string**.
@@ -96,6 +142,7 @@ console.log(typeof undefined);  // 'undefined'
 // ⚠️ Important Edge Case:
 console.log(typeof null);       // 'object' (This is a known legacy bug in JS, not a feature)
 ```
+
 
 
 ### String Templates (Interpolation)
