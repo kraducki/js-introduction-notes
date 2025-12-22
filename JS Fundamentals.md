@@ -1,31 +1,12 @@
 
-Typy proste to undefined, null, boolean, string, number.
-Undefined to brak wartości. 
-Null to pusta wartość. 
-
-
-Typy złożone to obiekty.
-
-typeof zwraca typ zmiennej
-
-
-Jest tylko jeden typ dla liczb, który pozwala przechowywać liczby w różnych zapisach zarówno jako liczby całkowite, jak i zmiennoprzecinkowe. Wszystkie poniższe zapisy są poprawne i przechowują wartości typu numerycznego: const num = 5; const num = 5.0; const num = .2; const num = 2e5; const num = -0.15;
-
-Typ złożony określany jest jako object i w potocznym rozumieniu obejmuje obiekty oraz tablice, choć jest to bardziej umowny podział, gdyż w praktyce, jak już wspominaliśmy, tablice w JavaScript są obiektami, a nie odrębnym typem.
-
-Obiekt to pewien byt, przechowujący różne pola i funkcje. const person = { name: 'Jan', age: 30, address: {city: 'Warszawa', country: 'Polska'}, speak() { /* funkcja speak */ }, sleep() { /* funkcja sleep */ } };
 
 Tablice są zbiorami pewnych danych, podobnie jak obiekty, jednakże dane te są przechowywane w określonej kolejności, a każdy element tablicy posiada swój unikalny index. Deklaruje się je przy użyciu nawiasów kwadratowych: const fruits = ['jabłko', 'wiśnia', 'gruszka']; Tablice mogą przechowywać wartości dowolnego typu, w tym również kolejne tablice (mówi się wtedy często o tzw. tablicach wielowymiarowych), oraz mogą przechowywać elementy o różnych typach, np.: const values = ['jabłko', 5, {age: 30}, [1, 2, 3]];
 
-Zmienne vs stałe
-Używa się let i const 
+
 Przy let można zmienić wartość i typ
 
 let value; //deklaracja zmiennej value = 5; //inicjalizacja zmiennej
 
-Jeśli stała została zadeklarowana z wartością typu prostego, czyli string, number, undefined, null lub boolean, to nie będzie możliwości późniejszej ingerencji w tę wartość. Jeśli jednak stała przechowuje wartość typu złożonego, czyli obiekt, to jest tzw. stałą modyfikowalną. Przeanalizujmy przykład stałej przechowującej tablicę elementów typu string: const letters = ['a', 'b', 'c']; // próba zmiany typu wartości na number: letters = 5; // TypeError: Assignment to constant variable. letters; // ["a", "b", "c"] // próba modyfikacji elementów tablicy: letters[0] = 'nowy'; letters; // ["nowy", "b", "c"]
-
-Podobne zachowanie występuje w przypadku przypisania do stałej jakiegoś obiektu — możliwe jest wtedy modyfikowanie wartości poszczególnych pól, dodawanie nowych, usuwanie istniejących itp. Nie można jednak do stałej przypisać całkowicie nowego obiektu lub wartości innego typu.
 
 Konkatenacja stringów
 Template stringi
