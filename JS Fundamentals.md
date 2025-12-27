@@ -1,13 +1,4 @@
 
-
-Tablice są zbiorami pewnych danych, podobnie jak obiekty, jednakże dane te są przechowywane w określonej kolejności, a każdy element tablicy posiada swój unikalny index. Deklaruje się je przy użyciu nawiasów kwadratowych: const fruits = ['jabłko', 'wiśnia', 'gruszka']; Tablice mogą przechowywać wartości dowolnego typu, w tym również kolejne tablice (mówi się wtedy często o tzw. tablicach wielowymiarowych), oraz mogą przechowywać elementy o różnych typach, np.: const values = ['jabłko', 5, {age: 30}, [1, 2, 3]];
-
-
-Przy let można zmienić wartość i typ
-
-let value; //deklaracja zmiennej value = 5; //inicjalizacja zmiennej
-
-
 Konkatenacja stringów
 Template stringi
 

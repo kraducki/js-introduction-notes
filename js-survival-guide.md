@@ -13,6 +13,30 @@ Modern JS/TS does not use `var` anymore. We have two main ways to declare variab
 
 > **Tip:** In TypeScript, you can declare types explicitly (`let age: number = 30;`) or rely on type inference (`let age = 30;`).
 
+### Declaration vs. Initialization
+It is important to distinguish between these two steps, especially regarding the resulting value.
+
+```typescript
+let value;      // Declaration (Value is strictly 'undefined' here)
+value = 5;      // Initialization
+```
+
+### Can I change the type? (JS vs TS)
+This is a trap for beginners.
+
+* **In pure JavaScript:** YES. You can assign a number to a variable, and later assign a string to it.
+* **In TypeScript:** **NO.** TypeScript creates a safety layer. Once a variable has a type (inferred or explicit), it cannot change (similar to Java).
+
+```typescript
+// Pure JavaScript: Allowed
+// let x = 10;
+// x = 'hello'; // ✅ OK in JS
+
+// TypeScript: Forbidden
+let y = 10;     // TS infers type: number
+// y = 'hello'; // ❌ Error: Type 'string' is not assignable to type 'number'.
+```
+
 ### Primitive Types
 The type system is simplified compared to Java.
 There are exactly **7 primitive data types** in JavaScript. 
@@ -154,3 +178,33 @@ const user = 'Admin';
 
 // Java: String msg = "User " + user + " has ID: " + id;
 const msg = `User ${user} has ID: ${id}`;
+```
+
+## 2. Arrays
+Arrays are ordered collections of data, where each element has a unique index. Unlike Java arrays (which have a fixed size), JS/TS arrays are dynamic (like Java's `ArrayList`).
+
+### Declaration
+We use square brackets `[]` (Array Literal).
+
+```typescript
+const fruits = ['apple', 'cherry', 'pear'];
+```
+
+#### Mixed Types & Multidimensionality
+
+Arrays can store values of any type simultaneously, including objects and other arrays (multidimensional arrays).
+TypeScript
+
+```typescript
+// Java would require Object[] for this. 
+// TS allows it naturally (though usually we prefer consistent types in tests).
+const values = ['apple', 5, { age: 30 }, [1, 2, 3]];
+```
+#### Accessing elements
+
+Just like in Java, indexing starts at **0**.
+
+
+
+```typescript
+console.log(fruits[0]); // 'apple'
