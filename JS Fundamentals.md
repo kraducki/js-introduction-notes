@@ -1,8 +1,5 @@
 
-Konkatenacja stringów
-Template stringi
 
-const name = `${firstName} ${lastName}`; // ' Jan Kowalski'
 
 Operatory porównania
 === sprawdza typy i wartości

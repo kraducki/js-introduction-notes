@@ -1,5 +1,5 @@
 # Java to TS/Playwright Migration Guide
-This is a cheat sheet for people who, like me, like and appreciate Java but have to switch to JavaScript for automated testing.
+A concise migration guide for QA Engineers transitioning from Java/Selenium to TypeScript/Playwright.
 
 ## 1. Variables and Data Types
 
@@ -52,7 +52,7 @@ There are exactly **7 primitive data types** in JavaScript.
   const shortFloat = .2; // 0.2
   const scientific = 2e5;// 200,000
   const negative = -0.15;
-
+  ```
 
 **The "Empty" Types:**
 * **`undefined`**: Variable not initialized.
@@ -169,8 +169,19 @@ console.log(typeof null);       // 'object' (This is a known legacy bug in JS, n
 
 
 
-### String Templates (Interpolation)
-The equivalent of `String.format()`. We use backticks ( \` ) and `${}`.
+### String Concatenation & Templates
+Joining strings together (Concatenation) can be done in two ways.
+
+**1. The "Old" Way (Concatenation)**
+Using the `+` operator, exactly like in Java.
+```typescript
+const user = 'Admin';
+const msg = 'User ' + user + ' is logged in.'; // Clunky and easy to make mistakes with spaces
+```
+
+**2. The "New" Way (Interpolation)** Using backticks ( ` ) and ${}.
+
+This is the equivalent of Java's String.format() but easier. Preferred in Playwright.
 
 ```typescript
 const id = 123;
@@ -178,6 +189,30 @@ const user = 'Admin';
 
 // Java: String msg = "User " + user + " has ID: " + id;
 const msg = `User ${user} has ID: ${id}`;
+```
+
+### Equality Operators (`==` vs `===`)
+In Java, you rely on `==` for primitives and `.equals()` for Objects. In JavaScript/TypeScript, we have two operators for comparison, and the difference is critical.
+
+| Operator | Name | Description | QA Recommendation |
+| :--- | :--- | :--- | :--- |
+| **`==`** | **Loose Equality** | Performs **Type Coercion**. It attempts to convert values to a common type before comparing. | ❌ **Avoid.** It leads to unpredictable test results. |
+| **`===`** | **Strict Equality** | Checks both **Value** AND **Type**. No conversion happens. | ✅ **Always use.** Similar to Java's strong typing mindset. |
+
+**Why is `==` dangerous?**
+JavaScript tries to be "helpful" by converting types, which can mask bugs in your tests.
+
+```typescript
+const actualValue = '5'; // Value scraped from UI (always string)
+const expectedValue = 5; // Value from test data (number)
+
+// ❌ The "Loose" Trap
+// JS converts string '5' to number 5 implicitly.
+console.log(actualValue == expectedValue);  // true (Test passes, but types are wrong!)
+
+// ✅ The "Strict" Way
+// JS checks: is string equal to number? No.
+console.log(actualValue === expectedValue); // false (Test fails correctly)
 ```
 
 ## 2. Arrays
@@ -190,7 +225,7 @@ We use square brackets `[]` (Array Literal).
 const fruits = ['apple', 'cherry', 'pear'];
 ```
 
-#### Mixed Types & Multidimensionality
+### Mixed Types & Multidimensionality
 
 Arrays can store values of any type simultaneously, including objects and other arrays (multidimensional arrays).
 TypeScript
@@ -200,7 +235,7 @@ TypeScript
 // TS allows it naturally (though usually we prefer consistent types in tests).
 const values = ['apple', 5, { age: 30 }, [1, 2, 3]];
 ```
-#### Accessing elements
+### Accessing elements
 
 Just like in Java, indexing starts at **0**.
 
@@ -208,3 +243,8 @@ Just like in Java, indexing starts at **0**.
 
 ```typescript
 console.log(fruits[0]); // 'apple'
+```
+
+### Basic Operations
+Common methods used to manipulate arrays.
+
